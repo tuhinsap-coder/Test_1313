@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purchase Requisition</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">Procurement</p>
+          <h1>Purchase Requisition</h1>
+          <p class="subtitle">
+            Submit a purchase requisition for review, approval, and processing.
+          </p>
+        </div>
+        <div class="header__meta">
+          <div>
+            <span class="label">PR ID</span>
+            <span class="value" id="prId"></span>
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <span class="badge" id="prStatus">Draft</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Requester Details</h2>
+          <form id="prForm">
+            <div class="field-grid">
+              <label>
+                Full name
+                <input type="text" name="requester" placeholder="Alex Morgan" required />
+              </label>
+              <label>
+                Department
+                <input type="text" name="department" placeholder="Operations" required />
+              </label>
+              <label>
+                Cost center
+                <input type="text" name="costCenter" placeholder="OPS-402" />
+              </label>
+              <label>
+                Needed by
+                <input type="date" name="neededBy" required />
+              </label>
+            </div>
+
+            <div class="section">
+              <div class="section__header">
+                <h3>Line Items</h3>
+                <button class="ghost" type="button" id="addItem">+ Add item</button>
+              </div>
+              <div id="items"></div>
+            </div>
+
+            <div class="section">
+              <h3>Justification</h3>
+              <label>
+                Business need
+                <textarea
+                  name="justification"
+                  rows="4"
+                  placeholder="Explain why this purchase is required, impact on operations, and urgency."
+                  required
+                ></textarea>
+              </label>
+            </div>
+
+            <div class="section">
+              <h3>Approvals</h3>
+              <div class="field-grid">
+                <label>
+                  Approver
+                  <input type="text" name="approver" placeholder="Pat Taylor" required />
+                </label>
+                <label>
+                  Finance contact
+                  <input type="email" name="finance" placeholder="finance@company.com" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button type="submit" class="primary">Submit requisition</button>
+              <button type="button" class="secondary" id="saveDraft">Save draft</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card summary">
+          <h2>Summary</h2>
+          <div class="summary__content">
+            <div class="summary__row">
+              <span>Total items</span>
+              <strong id="itemCount">0</strong>
+            </div>
+            <div class="summary__row">
+              <span>Estimated total</span>
+              <strong id="grandTotal">$0.00</strong>
+            </div>
+            <div class="summary__row">
+              <span>Priority</span>
+              <strong id="priority">Standard</strong>
+            </div>
+            <div class="summary__row">
+              <span>Submission state</span>
+              <strong id="state">Not submitted</strong>
+            </div>
+          </div>
+          <div class="summary__note">
+            <p>Include any preferred vendors or contract references in your justification.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <template id="itemTemplate">
+      <div class="item">
+        <label>
+          Description
+          <input type="text" name="description" placeholder="Laptop, docking station" required />
+        </label>
+        <label>
+          Quantity
+          <input type="number" name="quantity" min="1" value="1" required />
+        </label>
+        <label>
+          Unit cost ($)
+          <input type="number" name="unitCost" min="0" step="0.01" value="0" required />
+        </label>
+        <label>
+          Supplier
+          <input type="text" name="supplier" placeholder="Preferred supplier" />
+        </label>
+        <button class="icon" type="button" aria-label="Remove item">Remove</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
